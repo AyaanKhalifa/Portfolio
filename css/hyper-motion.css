@@ -1,0 +1,971 @@
+/* ═════════════════════════════════════════════════════════════════════════════
+   AYAAN KHALIFA — HYPER-MOTION CSS & MICRO-INTERACTION ENGINE
+   GPU-Accelerated Keyframes · Holographic Borders · Icon Choreography · Aurora
+═════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 1. ICON ALIGNMENT & COLOR POLISH ACROSS ALL COMPONENTS ────────────────── */
+.tch,
+.tl-tag,
+.fcol a,
+.sk-tab,
+.fb,
+.mtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.fcol a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.fcol a i {
+  width: 16px;
+  text-align: center;
+  color: var(--c1);
+  transition: transform 0.28s var(--spring), color 0.2s;
+}
+
+.fcol a:hover i {
+  transform: scale(1.25) rotate(-6deg);
+  color: var(--v2);
+}
+
+.tch i,
+.tl-tag i {
+  font-size: 0.85rem;
+  transition: transform 0.28s var(--spring);
+}
+
+.tch:hover i,
+.tl-tag:hover i {
+  transform: scale(1.22) rotate(-8deg);
+}
+
+.dna-meta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.dna-meta strong i {
+  font-size: 0.95rem;
+}
+
+.arch-node-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.arch-node-step i {
+  font-size: 0.9rem;
+}
+
+/* ─── 2. AMBIENT AURORA BACKGROUND DRIFT ON SECTIONS ────────────────────────── */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(650px circle at 12% 18%, rgba(124, 58, 237, 0.06), transparent 55%),
+    radial-gradient(580px circle at 88% 82%, rgba(0, 212, 255, 0.05), transparent 55%);
+  animation: auroraDrift 14s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+[data-theme="light"] .section::before {
+  opacity: 0.55;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(18px, -16px, 0) scale(1.04); }
+}
+
+/* ─── 3. HERO KINETIC GLOW, SCANLINE & FLOATING MOTION ──────────────────────── */
+.hero-grid-bg {
+  animation: gridDrift 22s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 64px 64px, 64px 64px; }
+}
+
+.hero-eyebrow {
+  animation: eyebrowPulse 4s ease-in-out infinite;
+}
+
+@keyframes eyebrowPulse {
+  0%, 100% { letter-spacing: 4.5px; opacity: 0.92; }
+  50% { letter-spacing: 5.5px; opacity: 1; text-shadow: 0 0 18px rgba(0, 212, 255, 0.45); }
+}
+
+.split-char {
+  transition: transform 0.25s var(--spring), filter 0.25s;
+}
+
+.split-char:hover {
+  transform: translateY(-8px) scale(1.12);
+  filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.75));
+}
+
+/* Button Liquid Shine Sweep */
+.btn::after,
+.nav-cta::after,
+.fsub::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transition: left 0.65s var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover::after,
+.nav-cta:hover::after,
+.fsub:hover::after {
+  left: 140%;
+}
+
+.nav-cta,
+.fsub {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Social Pills Brand Bounce */
+.spill i,
+.fs-btn i {
+  transition: transform 0.3s var(--spring), color 0.25s;
+}
+
+.spill:hover i,
+.fs-btn:hover i {
+  transform: scale(1.25) rotate(-8deg);
+  color: var(--c1);
+}
+
+/* ─── 4. PRISMATIC ROTATING BORDERS & CARD GLOWS ───────────────────────────── */
+.pc::after,
+.cred-card::after,
+.tele-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(125deg, rgba(124, 58, 237, 0), rgba(0, 212, 255, 0.55), rgba(255, 45, 120, 0.45), rgba(124, 58, 237, 0));
+  background-size: 240% 240%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.pc:hover::after,
+.cred-card:hover::after,
+.tele-card:hover::after {
+  opacity: 1;
+  animation: borderFlow 3.5s linear infinite;
+}
+
+/* ─── 5. SECTION HEADER & TAG MOTION ────────────────────────────────────────── */
+.sec-tag {
+  position: relative;
+  overflow: hidden;
+}
+
+.sec-tag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: tagSweep 4.8s ease-in-out infinite;
+}
+
+@keyframes tagSweep {
+  0%, 65% { left: -100%; }
+  100% { left: 160%; }
+}
+
+.divl {
+  animation: gradMove 3s linear infinite, divBreath 3.5s ease-in-out infinite;
+}
+
+@keyframes divBreath {
+  0%, 100% { width: 58px; box-shadow: 0 0 12px rgba(124, 58, 237, 0.35); }
+  50% { width: 88px; box-shadow: 0 0 22px rgba(0, 212, 255, 0.6); }
+}
+
+/* ─── 6. SKILL RINGS & CONSTELLATION MOTION ─────────────────────────────────── */
+.sk-card .ring-ico {
+  transition: transform 0.38s var(--spring), filter 0.35s;
+}
+
+.sk-card:hover .ring-ico {
+  transform: translate(-50%, -50%) scale(1.22) rotate(8deg);
+  filter: drop-shadow(0 0 14px rgba(0, 212, 255, 0.6));
+}
+
+.sk-card .ring-fill {
+  filter: drop-shadow(0 0 6px currentColor);
+  transition: stroke-dashoffset 1.3s var(--ease), filter 0.3s;
+}
+
+.sk-card:hover .ring-fill {
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.75));
+}
+
+.orbit-panel {
+  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+
+.orbit-panel:hover {
+  border-color: var(--border2);
+  box-shadow: var(--card-shadow), var(--neon-shadow);
+}
+
+/* ─── 7. TIMELINE LASER NODES & CARD MOTION ─────────────────────────────────── */
+.tl-c {
+  position: relative;
+  overflow: hidden;
+}
+
+.tl-c::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gv);
+  background-size: 200%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+
+.tl-c:hover::before {
+  transform: scaleX(1);
+}
+
+.tl-dot.active-now {
+  animation: activeNodePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes activeNodePulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.2), 0 0 16px rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 11px rgba(16, 185, 129, 0.04), 0 0 28px rgba(16, 185, 129, 0.9); }
+}
+
+/* ─── 8. PROJECT CHIPS, CONTACT ITEMS & TESTIMONIALS MOTION ─────────────────── */
+.tch,
+.tl-tag {
+  transition: transform 0.25s var(--spring), background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.tch:hover,
+.tl-tag:hover {
+  background: var(--v1);
+  border-color: var(--v1);
+  color: #fff;
+  transform: translateY(-2px) scale(1.06);
+}
+
+.con-it {
+  position: relative;
+  overflow: hidden;
+}
+
+.con-it::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--gv);
+  transform: scaleY(0);
+  transition: transform 0.3s var(--ease);
+}
+
+.con-it:hover::before {
+  transform: scaleY(1);
+}
+
+.con-it:hover .ci-ico {
+  background: var(--v1);
+  color: #fff;
+  transform: scale(1.1) rotate(-6deg);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.45);
+}
+
+.ci-ico {
+  transition: all 0.3s var(--spring);
+}
+
+.tes-q {
+  animation: quoteFloat 4s ease-in-out infinite;
+}
+
+@keyframes quoteFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.tes-st {
+  animation: starGlow 3s ease-in-out infinite;
+}
+
+@keyframes starGlow {
+  0%, 100% { text-shadow: 0 0 8px rgba(255, 183, 0, 0.35); }
+  50% { text-shadow: 0 0 18px rgba(255, 183, 0, 0.75); }
+}
+
+/* ─── 9. CREDENTIALS & LIVE LAB MICRO-ANIMATIONS ────────────────────────────── */
+.cred-ico {
+  transition: transform 0.35s var(--spring), background-color 0.3s, color 0.3s;
+}
+
+.cred-card:hover .cred-ico {
+  transform: scale(1.15) rotate(-8deg);
+  background: var(--v1);
+  color: #fff;
+}
+
+.arch-node {
+  position: relative;
+  overflow: hidden;
+}
+
+.arch-node.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--gv);
+  background-size: 200%;
+  animation: gradMove 3s linear infinite;
+}
+
+.det:hover .det-ico {
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+}
+
+.det-ico {
+  transition: transform 0.3s var(--spring), box-shadow 0.3s;
+}
+
+/* ─── 10. NAV ACTIVE LINK & FLOATING DOTS MOTION ────────────────────────────── */
+.nav-lnk {
+  position: relative;
+}
+
+.nav-lnk:not(.on)::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 60%;
+  height: 1.5px;
+  background: var(--gv);
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.28s var(--spring);
+  border-radius: 99px;
+}
+
+.nav-lnk:not(.on):hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.fi {
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
+}
+
+.fi:focus {
+  transform: translateY(-1px);
+}
+
+/* ─── 11. REAL-ICON ORBITING TECH CONSTELLATION STAGE ───────────────────────── */
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: var(--r16);
+  background: radial-gradient(circle at center, rgba(124, 58, 237, 0.14), transparent 72%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.orbit-radar-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 212, 255, 0.45);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: orbitRadar 3.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes orbitRadar {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.75; }
+  100% { transform: translate(-50%, -50%) scale(4.8); opacity: 0; }
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(168, 85, 247, 0.28);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-ring.r1 { width: 126px; height: 126px; }
+.orbit-ring.r2 { width: 204px; height: 204px; }
+.orbit-ring.r3 { width: 274px; height: 274px; }
+
+.orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #00d4ff, #7c3aed 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.8px;
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.55), 0 0 50px rgba(124, 58, 237, 0.4);
+  z-index: 3;
+}
+
+.orbit-nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.orbit-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  cursor: pointer;
+}
+
+.orbit-node-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  border: 1.5px solid var(--node-color, var(--border2));
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.45), 0 0 12px var(--node-glow, rgba(124, 58, 237, 0.35));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: transform 0.25s var(--spring), box-shadow 0.25s;
+}
+
+.orbit-node:hover .orbit-node-badge {
+  transform: scale(1.26);
+  box-shadow: 0 0 22px var(--node-color, var(--c1));
+}
+
+.orbit-node-lbl {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--glass);
+  padding: 0.08rem 0.36rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* ─── 12. FLOATING WHATSAPP CHATBOT WIDGET ──────────────────────────────────── */
+#btt {
+  bottom: 5.75rem !important;
+  right: 1.85rem !important;
+}
+
+.wa-fab {
+  position: fixed;
+  bottom: 1.65rem;
+  right: 1.65rem;
+  z-index: 310;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.45rem 0.42rem 1rem;
+  border-radius: var(--rf);
+  background: var(--surface-strong);
+  border: 1px solid rgba(37, 211, 102, 0.48);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(37, 211, 102, 0.22);
+  transition: transform 0.28s var(--spring), box-shadow 0.28s;
+}
+
+.wa-fab:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 34px rgba(37, 211, 102, 0.4);
+}
+
+.wa-label {
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.wa-ico-wrap {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #fff;
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(37, 211, 102, 0.55);
+}
+
+.wa-dot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 2px solid var(--bg2);
+  animation: pulse 1.8s infinite;
+}
+
+.wa-box {
+  position: fixed;
+  bottom: 5.85rem;
+  right: 1.65rem;
+  width: min(370px, calc(100vw - 2rem));
+  z-index: 430;
+  border-radius: var(--r24);
+  background: var(--bg2);
+  border: 1px solid rgba(37, 211, 102, 0.42);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 40px rgba(37, 211, 102, 0.16);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(22px) scale(0.94);
+  transition: all 0.3s var(--spring);
+}
+
+.wa-box.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.wa-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.15rem;
+  background: linear-gradient(135deg, rgba(18, 140, 126, 0.32), rgba(12, 16, 38, 0.9));
+  border-bottom: 1px solid var(--border);
+}
+
+.wa-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wa-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #25d366;
+}
+
+.wa-user strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.wa-user span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: #4ade80;
+}
+
+.wa-user span i { font-size: 0.42rem; }
+
+.wa-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.wa-close:hover { background: var(--p1); color: #fff; transform: rotate(90deg); }
+
+.wa-msgs {
+  padding: 1rem;
+  max-height: 250px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  background: var(--bg3);
+}
+
+.wa-msg {
+  max-width: 86%;
+  padding: 0.68rem 0.9rem;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  animation: labFade 0.25s var(--ease);
+}
+
+.wa-msg.bot {
+  align-self: flex-start;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  color: var(--text);
+}
+
+.wa-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #128c7e, #25d366);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.wa-time {
+  display: block;
+  margin-top: 0.28rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.wa-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.35rem 0.2rem;
+}
+
+.wa-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c1);
+  animation: waBounce 1s infinite;
+}
+
+.wa-typing span:nth-child(2) { animation-delay: 0.15s; }
+.wa-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes waBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-5px); opacity: 1; }
+}
+
+.wa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+
+.wa-chip {
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--rf);
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--v3);
+  transition: all 0.2s;
+}
+
+.wa-chip:hover { background: #25d366; border-color: #25d366; color: #fff; }
+
+.wa-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+
+.wa-foot input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.58rem 0.85rem;
+  border-radius: var(--rf);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.wa-foot input:focus { border-color: #25d366; }
+
+.wa-send-bot,
+.wa-send-direct {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--spring);
+}
+
+.wa-send-bot { background: var(--v1); color: #fff; }
+.wa-send-direct { background: #25d366; color: #fff; font-size: 1.05rem; }
+.wa-send-bot:hover, .wa-send-direct:hover { transform: scale(1.1); }
+
+@media (max-width: 640px) {
+  .wa-fab { bottom: 1rem; right: 1rem; padding: 0.36rem; }
+  .wa-label { display: none; }
+  #btt { bottom: 4.8rem !important; right: 1rem !important; }
+  .wa-box { right: 1rem; bottom: 4.9rem; }
+}
+
+/* ─── 13. SEPARATE RESUME & BIODATA ACTION CARDS + CANVAS FX + FOIL GLARE ─── */
+#fxCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+.hero-doc-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.9rem;
+}
+
+.hdoc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.65rem 0.42rem 0.9rem;
+  border-radius: var(--rf);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  backdrop-filter: blur(12px);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text);
+  transition: border-color 0.25s, transform 0.25s var(--spring);
+}
+
+.hdoc-pill:hover {
+  border-color: var(--c1);
+  transform: translateY(-2px);
+}
+
+.hdoc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--v3);
+  font-weight: 600;
+  margin-right: 0.2rem;
+}
+
+.hdoc-act {
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--rf);
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  color: var(--text);
+  font-size: 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.2s;
+}
+
+.hdoc-act:hover {
+  background: var(--v1);
+  border-color: var(--v1);
+  color: #fff;
+}
+
+.hdoc-act.dl {
+  background: rgba(0, 212, 255, 0.14);
+  border-color: rgba(0, 212, 255, 0.42);
+  color: var(--c1);
+}
+
+.hdoc-act.dl:hover {
+  background: var(--c1);
+  color: #03040b;
+}
+
+.doc-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.doc-action-box {
+  padding: 0.95rem 1rem;
+  border-radius: var(--r16);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.doc-action-title {
+  font-family: var(--display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.doc-action-title i { color: var(--c1); }
+
+.doc-action-btns {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Holographic Iridescent Glare Overlay */
+.sc::before,
+.cred-card::before,
+.tele-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), rgba(0, 212, 255, 0.12), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sc:hover::before,
+.cred-card:hover::before,
+.tele-card:hover::before {
+  opacity: 1;
+}
+
+.orbit-core {
+  animation: coreBreath 3.5s ease-in-out infinite;
+}
+
+@keyframes coreBreath {
+  0%, 100% { box-shadow: 0 0 24px rgba(0, 212, 255, 0.55), 0 0 44px rgba(124, 58, 237, 0.35); }
+  50% { box-shadow: 0 0 38px rgba(0, 212, 255, 0.85), 0 0 70px rgba(168, 85, 247, 0.6); }
+}
+
+@media (max-width: 640px) {
+  .doc-action-grid { grid-template-columns: 1fr; }
+  .hdoc-pill { width: 100%; justify-content: center; flex-wrap: wrap; border-radius: var(--r16); }
+}
+
+/* ─── 14. TRANSPARENT HERO INTRO VIDEO LAYER ────────────────────────────────── */
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.36;
+  filter: saturate(1.25) contrast(1.08);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, #000 35%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, #000 35%, transparent 96%);
+  transition: opacity 0.45s ease;
+}
+
+[data-theme="light"] .hero-bg-video {
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+body.no-video .hero-bg-video {
+  opacity: 0 !important;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video { display: none; }
+}

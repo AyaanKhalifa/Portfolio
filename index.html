@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ayaan Khalifa — Full-Stack Developer, 3D WebGL & Agentic AI Engineer (MCA @ GTU)">
+  <title>Ayaan Khalifa | Full-Stack &amp; AI Engineer</title>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ak-theme-v3');
+        if (t && ['cyber', 'gold', 'emerald', 'light'].indexOf(t) !== -1) {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('ak-booting');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=cabinet-grotesk@400,500,700,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/live-lab.css">
+  <link rel="stylesheet" href="css/hyper-motion.css">
+</head>
+
+<body>
+  <!-- Film Grain, Canvas Trail & Ambient Pointer Glow -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="mouseGlow" aria-hidden="true"></div>
+  <div id="curOuter" aria-hidden="true"></div>
+  <div id="curInner" aria-hidden="true"></div>
+  <div id="spb" aria-hidden="true"></div>
+
+  <!-- Cinematic Dual-Curtain Preloader -->
+  <div id="preloader" role="status" aria-label="Loading portfolio" data-lenis-prevent>
+    <div class="pre-curtain pre-curtain-top" aria-hidden="true"></div>
+    <div class="pre-curtain pre-curtain-bot" aria-hidden="true"></div>
+    <div class="pre-seam" aria-hidden="true"></div>
+    <div class="pre-shockwave" aria-hidden="true"></div>
+
+    <div class="pre-stage">
+      <div class="pre-aura" aria-hidden="true"></div>
+      <div class="pre-ring">
+        <div class="pre-orbit-ring" aria-hidden="true"></div>
+        <svg class="pre-svg" viewBox="0 0 112 112" aria-hidden="true">
+          <defs>
+            <linearGradient id="preGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--v1, #7c3aed)" />
+              <stop offset="50%" stop-color="var(--v2, #a855f7)" />
+              <stop offset="100%" stop-color="var(--c1, #00d4ff)" />
+            </linearGradient>
+          </defs>
+          <circle class="pre-track" cx="56" cy="56" r="50" />
+          <circle class="pre-arc" id="preArc" cx="56" cy="56" r="50" />
+        </svg>
+        <div class="pre-monogram">AK.</div>
+      </div>
+
+      <div class="pre-identity">
+        <div class="pre-brand">AYAAN KHALIFA</div>
+        <div class="pre-tagline">FULL-STACK ARCHITECT &middot; 3D WEBGL &middot; AGENTIC AI</div>
+      </div>
+
+      <div class="pre-progress-wrap">
+        <div class="pre-bar-track">
+          <div class="pre-bar-fill" id="preBar"></div>
+        </div>
+        <div class="pre-meta-row">
+          <div class="pre-status" id="preStatus">BOOTING_WEBGL_SHADERS...</div>
+          <div class="pre-pct" id="prePct">0%</div>
+        </div>
+      </div>
+
+      <button type="button" class="pre-skip" id="preSkip">Skip Intro &#8599;</button>
+    </div>
+  </div>
+
+  <!-- Auto-Pilot Video Showreel Director HUD -->
+  <div class="tour-hud" id="tourHud" aria-live="polite">
+    <span class="tour-rec" aria-hidden="true"></span>
+    <div class="tour-label">SHOWREEL MODE · <span id="tourActLabel">Act 01/06</span></div>
+    <button type="button" class="tour-btn" id="tourPauseBtn"><i class="fa-solid fa-pause"></i> Pause</button>
+    <button type="button" class="tour-btn" id="tourNextBtn">Next <i class="fa-solid fa-forward-step"></i></button>
+    <button type="button" class="tour-btn tour-stop" id="tourStopBtn"><i class="fa-solid fa-stop"></i> Exit</button>
+  </div>
+
+  <!-- Section Dots Navigation -->
+  <div id="pageDots" aria-label="Section progress navigation">
+    <button class="pdot on" data-sec="hero" data-label="Hero 3D" aria-label="Jump to Hero" onclick="goTo('hero')"></button>
+    <button class="pdot" data-sec="about" data-label="About &amp; Terminal" aria-label="Jump to About" onclick="goTo('about')"></button>
+    <button class="pdot" data-sec="skills" data-label="Tech Orbit" aria-label="Jump to Skills" onclick="goTo('skills')"></button>
+    <button class="pdot" data-sec="experience" data-label="MCA Journey" aria-label="Jump to Journey" onclick="goTo('experience')"></button>
+    <button class="pdot" data-sec="projects" data-label="Cinema Reel" aria-label="Jump to Projects" onclick="goTo('projects')"></button>
+    <button class="pdot" data-sec="architecture" data-label="Blueprint" aria-label="Jump to Architecture" onclick="goTo('architecture')"></button>
+    <button class="pdot" data-sec="livelab" data-label="Live Lab" aria-label="Jump to Live Lab" onclick="goTo('livelab')"></button>
+    <button class="pdot" data-sec="credentials" data-label="Credentials" aria-label="Jump to Credentials" onclick="goTo('credentials')"></button>
+    <button class="pdot" data-sec="services" data-label="Services" aria-label="Jump to Services" onclick="goTo('services')"></button>
+    <button class="pdot" data-sec="faq" data-label="FAQ" aria-label="Jump to FAQ" onclick="goTo('faq')"></button>
+    <button class="pdot" data-sec="contact" data-label="Contact" aria-label="Jump to Contact" onclick="goTo('contact')"></button>
+  </div>
+
+  <button id="btt" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- NAVIGATION HUD -->
+  <nav class="nav" id="nav">
+    <div class="nav-brand">
+      <a href="#hero" class="nav-logo">Ayaan.</a>
+      <div class="nav-clock"><i class="fa-solid fa-circle"></i> <span id="liveClock">SURAT, IN · IST</span></div>
+    </div>
+
+    <div class="nav-links" role="navigation" aria-label="Primary">
+      <a href="#hero" class="nav-lnk on">Home</a>
+      <a href="#about" class="nav-lnk">About</a>
+      <a href="#skills" class="nav-lnk">Skills</a>
+      <a href="#experience" class="nav-lnk">Journey</a>
+      <a href="#projects" class="nav-lnk">Projects</a>
+      <a href="#services" class="nav-lnk">Services</a>
+      <a href="#contact" class="nav-lnk">Contact</a>
+    </div>
+
+    <div class="nav-acts">
+      <button type="button" class="nav-tour-btn start-tour-btn" title="Auto-play guided showreel tour">
+        <i class="fa-solid fa-play"></i> <span>Showreel</span>
+      </button>
+      <button type="button" class="icon-btn" id="audioBtn" title="Toggle UI Sound FX" aria-label="Toggle UI Sound FX">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <button type="button" class="icon-btn" id="cmdBtn" title="Quick Search (Ctrl+K)" aria-label="Open command palette">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span class="kbd-pill">Ctrl K</span>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" title="Switch Theme" aria-label="Switch theme">
+        <i class="fa-solid fa-bolt"></i>
+      </button>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+      <button class="ham" id="hamBtn" aria-expanded="false" aria-label="Open navigation menu">
+        <span class="ham-lines"><span></span><span></span><span></span></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mob-ov" id="mobOv"></div>
+  <div class="mob-nav" id="mobNav" data-lenis-prevent aria-label="Mobile Navigation">
+    <div class="mob-hdr">
+      <span class="mob-brand">Ayaan.</span>
+      <button type="button" class="mob-close" id="mobCloseBtn" aria-label="Close navigation menu">
+        <i class="fa-solid fa-xmark"></i> Close
+      </button>
+    </div>
+    <a href="#hero" class="nav-lnk"><i class="fa-solid fa-house"></i>&nbsp; Home</a>
+    <a href="#about" class="nav-lnk"><i class="fa-solid fa-user"></i>&nbsp; About &amp; Terminal</a>
+    <a href="#skills" class="nav-lnk"><i class="fa-solid fa-code"></i>&nbsp; Tech Orbit</a>
+    <a href="#architecture" class="nav-lnk"><i class="fa-solid fa-diagram-project"></i>&nbsp; Telemetry &amp; Arch</a>
+    <a href="#livelab" class="nav-lnk"><i class="fa-solid fa-flask"></i>&nbsp; Interactive Live Lab</a>
+    <a href="#credentials" class="nav-lnk"><i class="fa-solid fa-graduation-cap"></i>&nbsp; Education &amp; Certs</a>
+    <a href="#experience" class="nav-lnk"><i class="fa-solid fa-timeline"></i>&nbsp; Journey</a>
+    <a href="#projects" class="nav-lnk"><i class="fa-solid fa-film"></i>&nbsp; Cinema Reel (14)</a>
+    <a href="#services" class="nav-lnk"><i class="fa-solid fa-gears"></i>&nbsp; Services</a>
+    <a href="#faq" class="nav-lnk"><i class="fa-solid fa-circle-question"></i>&nbsp; FAQ</a>
+    <a href="#contact" class="nav-lnk"><i class="fa-solid fa-envelope"></i>&nbsp; Contact</a>
+    <div class="mob-actions">
+      <div class="mob-act-row">
+        <button type="button" class="mob-pill-btn open-resume-btn" data-cvtab="cv"><i class="fa-solid fa-file-lines"></i> Review Resume</button>
+        <button type="button" class="mob-pill-btn open-resume-btn" data-cvtab="bio"><i class="fa-solid fa-id-card"></i> Review Biodata</button>
+      </div>
+      <div class="mob-act-row">
+        <a href="resume.pdf" download="Ayaan_Khalifa_Resume.pdf" class="mob-pill-btn"><i class="fa-solid fa-download"></i> Resume PDF</a>
+        <a href="cv-biodata.pdf" download="Ayaan_Khalifa_CV_Biodata.pdf" class="mob-pill-btn"><i class="fa-solid fa-download"></i> Biodata PDF</a>
+      </div>
+      <button type="button" class="mob-pill-btn start-tour-btn"><i class="fa-solid fa-play"></i> Play Showreel Tour</button>
+      <a href="#contact" class="mob-pill-btn primary"><i class="fa-solid fa-paper-plane"></i> Hire Me / Collaborate</a>
+    </div>
+  </div>
+
+  <!-- ACT I: 3D WEBGL HERO STAGE -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <source src="assets/hero-intro.mp4" type="video/mp4">
+    </video>
+    <canvas id="heroWebGL" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-cnt">
+      <div class="hero-badges">
+        <div class="hero-badge"><span class="bdot"></span> <i class="fa-solid fa-circle-check"></i> Available for Full-Time &amp; Freelance</div>
+      </div>
+      <p class="hero-eyebrow">Full-Stack Developer · 3D Web · AI Engineer</p>
+      <h1 class="hero-h">
+        <span class="grad-txt" id="heroNameSplit">Ayaan Khalifa</span>
+        <span class="sub-line hero-subline">Crafting Extraordinary Digital Experiences</span>
+      </h1>
+      <div class="hero-typed" aria-live="polite"><span id="typedEl"></span><span class="tcur">|</span></div>
+      <p class="hero-p">
+        Currently pursuing my <strong>MCA at Gujarat Technological University (GTU)</strong> after graduating with a BCA from VNSGU (2026).
+        I architect scalable full-stack platforms, interactive Three.js 3D web apps, and autonomous Agentic AI systems.
+      </p>
+      <div class="hero-btns">
+        <button type="button" class="btn btn-p" onclick="goTo('projects')"><i class="fa-solid fa-rocket"></i> Explore My Work <span class="arr">→</span></button>
+        <button type="button" class="btn btn-show start-tour-btn"><i class="fa-solid fa-film"></i> Play Video Showreel</button>
+        <button type="button" class="btn btn-o" onclick="goTo('contact')"><i class="fa-solid fa-comment-dots"></i> Let's Collaborate</button>
+      </div>
+      <div class="hero-doc-strip">
+        <div class="hdoc-pill">
+          <span class="hdoc-title"><i class="fa-solid fa-file-lines"></i> Resume</span>
+          <button type="button" class="hdoc-act open-resume-btn" data-cvtab="cv"><i class="fa-solid fa-magnifying-glass"></i> Review</button>
+          <a class="hdoc-act" href="resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> View</a>
+          <a class="hdoc-act dl" href="resume.pdf" download="Ayaan_Khalifa_Resume.pdf"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+        <div class="hdoc-pill">
+          <span class="hdoc-title"><i class="fa-solid fa-id-card"></i> Bio-Data</span>
+          <button type="button" class="hdoc-act open-resume-btn" data-cvtab="bio"><i class="fa-solid fa-magnifying-glass"></i> Review</button>
+          <a class="hdoc-act" href="cv-biodata.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> View</a>
+          <a class="hdoc-act dl" href="cv-biodata.pdf" download="Ayaan_Khalifa_CV_Biodata.pdf"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </div>
+      <div class="hero-soc">
+        <a href="https://x.com/_Ayaan_Khalifa" target="_blank" rel="noopener" class="spill"><i class="fa-brands fa-x-twitter"></i><span>X</span></a>
+        <a href="https://linkedin.com/in/ayaan-khalifa-8184ba357" target="_blank" rel="noopener" class="spill"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
+        <a href="https://github.com/AyaanKhalifa" target="_blank" rel="noopener" class="spill"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+        <a href="mailto:ayaankhalifa4432@gmail.com" class="spill"><i class="fa-solid fa-envelope"></i><span>Email</span></a>
+        <button type="button" class="spill copy-email-btn" data-email="ayaankhalifa4432@gmail.com"><i class="fa-solid fa-copy"></i><span>Copy Email</span></button>
+        <a href="https://wa.me/918799097673" target="_blank" rel="noopener" class="spill"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+      </div>
+      <div class="hero-metrics">
+        <div class="h-metric"><strong>14+</strong><span>Shipped Apps</span></div>
+        <div class="h-metric"><strong>3D + AI</strong><span>WebGL &amp; Agents</span></div>
+        <div class="h-metric"><strong>120h</strong><span>React Internship</span></div>
+        <div class="h-metric"><strong>25+</strong><span>GitHub Repos</span></div>
+      </div>
+    </div>
+
+    <div class="sc-hint" onclick="goTo('about')">
+      <span class="sc-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ACT II: SCROLL-SCRUBBED KINETIC STORY RIBBON & DUAL MARQUEE -->
+  <div class="kinetic-band" aria-hidden="true">
+    <div class="kinetic-track" id="kineticTrack">
+      <span class="k-solid">FULL-STACK DEV</span>
+      <span>•</span>
+      <span>REACT &amp; THREE.JS</span>
+      <span>•</span>
+      <span class="k-solid">AGENTIC AI</span>
+      <span>•</span>
+      <span>SCALABLE SYSTEMS</span>
+      <span>•</span>
+      <span class="k-solid">FLUTTER &amp; PYTHON</span>
+      <span>•</span>
+      <span>SUPABASE &amp; FIREBASE</span>
+      <span>•</span>
+      <span class="k-solid">3D WEBGL</span>
+    </div>
+    <div class="kinetic-track reverse" id="kineticTrack2">
+      <span>EL AI STUDIO</span>
+      <span>✦</span>
+      <span class="k-solid">HEYO QR</span>
+      <span>✦</span>
+      <span>EARTH 3D GLOBE</span>
+      <span>✦</span>
+      <span class="k-solid">HABIBI AIRWAYS</span>
+      <span>✦</span>
+      <span>WORKFLOW PRO</span>
+      <span>✦</span>
+      <span class="k-solid">ROYALE VISTA HMS</span>
+    </div>
+  </div>
+
+  <div class="mq-sec" aria-hidden="true">
+    <div class="mq-t">
+      <div class="mq-item"><i class="devicon-react-original colored"></i> React.js <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-typescript-plain colored"></i> TypeScript <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-threejs-original"></i> Three.js <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-python-plain colored"></i> Python <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-php-plain colored"></i> PHP <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-mysql-plain colored"></i> MySQL <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-firebase-plain colored"></i> Firebase <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-supabase-plain colored"></i> Supabase <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-flutter-plain colored"></i> Flutter <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="fa-solid fa-brain" style="color:#a855f7"></i> Agentic AI <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-react-original colored"></i> React.js <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-typescript-plain colored"></i> TypeScript <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-threejs-original"></i> Three.js <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-python-plain colored"></i> Python <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-php-plain colored"></i> PHP <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-mysql-plain colored"></i> MySQL <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-firebase-plain colored"></i> Firebase <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-supabase-plain colored"></i> Supabase <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-flutter-plain colored"></i> Flutter <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="fa-solid fa-brain" style="color:#a855f7"></i> Agentic AI <span class="mq-dot">✦</span></div>
+    </div>
+    <div class="mq-t2">
+      <div class="mq-item"><i class="devicon-javascript-plain colored"></i> JavaScript <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-tailwindcss-plain colored"></i> Tailwind CSS <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-nodejs-plain colored"></i> Node.js <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-fastapi-plain colored"></i> FastAPI <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-mongodb-plain colored"></i> MongoDB <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-git-plain colored"></i> Git &amp; GitHub <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="fa-solid fa-robot" style="color:#00d4ff"></i> Prompt Eng. <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-linux-plain"></i> Linux <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-javascript-plain colored"></i> JavaScript <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-tailwindcss-plain colored"></i> Tailwind CSS <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-nodejs-plain colored"></i> Node.js <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-fastapi-plain colored"></i> FastAPI <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-mongodb-plain colored"></i> MongoDB <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-git-plain colored"></i> Git &amp; GitHub <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="fa-solid fa-robot" style="color:#00d4ff"></i> Prompt Eng. <span class="mq-dot">✦</span></div>
+      <div class="mq-item"><i class="devicon-linux-plain"></i> Linux <span class="mq-dot">✦</span></div>
+    </div>
+  </div>
+
+  <!-- ACT III: ABOUT BENTO & INTERACTIVE TERMINAL -->
+  <section class="section about-sec" id="about">
+    <div class="container">
+      <div class="sec-hdr gsap-up">
+        <div class="sec-tag">About Me &amp; Interactive Console</div>
+        <h2 class="sec-h">Know Me <span class="gt">Better</span></h2>
+        <p class="sec-p">MCA candidate at Gujarat Technological University (GTU) &amp; BCA graduate building production apps, 3D web, and Agentic AI.</p>
+        <div class="divl"></div>
+      </div>
+
+      <div class="about-bento">
+        <div class="abt-vis gsap-up">
+          <div class="abt-card">
+            <img src="me.jpeg" alt="Ayaan Khalifa" class="abt-img">
+            <div class="abt-ov">
+              <div class="abt-badge"><i class="fa-solid fa-code"></i> Full-Stack &amp; AI Engineer</div>
+              <div class="abt-badge"><i class="fa-solid fa-location-dot"></i> Navsari / Chikhli · Remote Ready</div>
+            </div>
+          </div>
+          <div class="abt-float">
+            <div class="fn" data-count="14">0</div>
+            <div class="fl">Live Projects</div>
+          </div>
+        </div>
+
+        <div class="abt-txt gsap-up">
+          <h3>Engineering Scalable Systems &amp; <span class="gt">Cinematic Interfaces</span></h3>
+          <p>
+            I'm <strong>Ayaan Khalifa</strong>, currently pursuing my <strong>Master of Computer Applications (MCA) at GTU</strong> after graduating with a BCA from VNSGU (2026). I specialize in uniting robust backends with smooth, interactive frontend craft.
+          </p>
+          <p>
+            Backed by a 120-hour intensive React internship at Thats End Technology, I've shipped privacy-first QR social platforms (<em>heyo.</em>), 3D WebGL experiences (<em>EL AI Studio</em>, <em>EARTH</em>), and enterprise systems (<em>Habibi Airways</em>, <em>WorkFlow Pro</em>, <em>Royale Vista HMS</em>).
+          </p>
+
+          <div class="abt-deets">
+            <div class="det">
+              <div class="det-ico"><i class="fa-solid fa-user-graduate" style="color:var(--v2)"></i></div>
+              <div>
+                <div class="det-l">Current Degree</div>
+                <div class="det-v">MCA — GTU (2026 – Present)</div>
+              </div>
+            </div>
+            <div class="det">
+              <div class="det-ico"><i class="fa-solid fa-award" style="color:var(--c1)"></i></div>
+              <div>
+                <div class="det-l">Undergraduate</div>
+                <div class="det-v">BCA — VNSGU (2023 – 2026)</div>
+              </div>
+            </div>
+            <button type="button" class="det det-copy copy-email-btn" data-email="ayaankhalifa4432@gmail.com">
+              <div class="det-ico"><i class="fa-solid fa-envelope" style="color:var(--v3)"></i></div>
+              <div>
+                <div class="det-l">Email (Click to Copy)</div>
+                <div class="det-v">ayaankhalifa4432@gmail.com</div>
+              </div>
+            </button>
+            <a href="https://github.com/AyaanKhalifa" target="_blank" rel="noopener" class="det">
+              <div class="det-ico"><i class="fa-brands fa-github" style="color:var(--ok)"></i></div>
+              <div>
+                <div class="det-l">GitHub Profile</div>
+                <div class="det-v">github.com/AyaanKhalifa ↗</div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Interactive Developer Terminal -->
+          <div class="term-card" aria-label="Interactive portfolio terminal">
+            <div class="term-bar">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <div class="term-title">ayaan@dev-lab:~</div>
+              <div class="term-quick">
+                <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+                <button type="button" class="term-chip" data-cmd="mca">education</button>
+                <button type="button" class="term-chip" data-cmd="skills">skills</button>
+                <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
+                <button type="button" class="term-chip" data-cmd="tour">▶ tour</button>
+              </div>
+            </div>
+            <div class="term-body" id="termBody" data-lenis-prevent>
+              <div class="term-line"><span class="term-ok">AyaanOS Terminal ready.</span> Click a chip above or type <span class="term-cmd">help</span> and press Enter.</div>
+            </div>
+            <div class="term-input-row">
+              <span class="term-prompt">ayaan@dev:~$</span>
+              <input type="text" id="termInput" placeholder="type 'whoami', 'mca', 'projects', 'tour'..." autocomplete="off" aria-label="Terminal command input">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT IV: TECH ORBIT CONSTELLATION & SKILL RINGS -->
+  <section class="section skills-sec" id="skills">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Technical Constellation</div>
+        <h2 class="sec-h">My <span class="gt">Tech Stack</span></h2>
+        <p class="sec-p">Live orbital radar alongside core frameworks, databases, 3D engines, and AI tools.</p>
+        <div class="divl"></div>
+      </div>
+
+      <div class="skills-layout">
+        <div class="orbit-panel gsap-up">
+          <div class="orbit-stage" id="skillsOrbit" aria-label="Animated orbiting technology constellation">
+            <div class="orbit-radar-pulse" aria-hidden="true"></div>
+            <div class="orbit-ring r1" aria-hidden="true"></div>
+            <div class="orbit-ring r2" aria-hidden="true"></div>
+            <div class="orbit-ring r3" aria-hidden="true"></div>
+            <div class="orbit-core"><span>STACK</span></div>
+            <div class="orbit-nodes" id="orbitNodes"></div>
+          </div>
+          <div class="orbit-caption">LIVE TECH CONSTELLATION · FULL-STACK &amp; AI</div>
+        </div>
+
+        <div>
+          <div class="sk-tabs">
+            <button class="sk-tab on" data-f="all"><i class="fa-solid fa-layer-group"></i> All</button>
+            <button class="sk-tab" data-f="frontend"><i class="devicon-react-original colored"></i> Frontend &amp; 3D</button>
+            <button class="sk-tab" data-f="backend"><i class="devicon-python-plain colored"></i> Backend &amp; Mobile</button>
+            <button class="sk-tab" data-f="database"><i class="fa-solid fa-database"></i> Databases</button>
+            <button class="sk-tab" data-f="ai"><i class="fa-solid fa-brain"></i> AI &amp; DevTools</button>
+          </div>
+
+          <div class="sk-grid" id="skGrid">
+            <div class="sk-card" data-cat="frontend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#61dafb" data-pct="95" /></svg><div class="ring-ico"><i class="devicon-react-original colored"></i></div></div>
+              <div class="sk-nm">React.js</div>
+              <div class="sk-sub">Hooks · Vite · Motion</div>
+              <div class="sk-pct">95%</div>
+            </div>
+            <div class="sk-card" data-cat="frontend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#3178c6" data-pct="88" /></svg><div class="ring-ico"><i class="devicon-typescript-plain colored"></i></div></div>
+              <div class="sk-nm">TypeScript / JS</div>
+              <div class="sk-sub">ES2024+ · Typed UI</div>
+              <div class="sk-pct">88%</div>
+            </div>
+            <div class="sk-card" data-cat="frontend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#38bdf8" data-pct="94" /></svg><div class="ring-ico"><i class="devicon-tailwindcss-plain colored"></i></div></div>
+              <div class="sk-nm">Tailwind &amp; GSAP</div>
+              <div class="sk-sub">Motion · Design Systems</div>
+              <div class="sk-pct">94%</div>
+            </div>
+            <div class="sk-card" data-cat="frontend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#c084fc" data-pct="85" /></svg><div class="ring-ico"><i class="devicon-threejs-original"></i></div></div>
+              <div class="sk-nm">Three.js / R3F</div>
+              <div class="sk-sub">WebGL · Shaders</div>
+              <div class="sk-pct">85%</div>
+            </div>
+            <div class="sk-card" data-cat="backend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#3b82f6" data-pct="90" /></svg><div class="ring-ico"><i class="devicon-python-plain colored"></i></div></div>
+              <div class="sk-nm">Python &amp; FastAPI</div>
+              <div class="sk-sub">APIs · Automation</div>
+              <div class="sk-pct">90%</div>
+            </div>
+            <div class="sk-card" data-cat="backend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#a855f7" data-pct="86" /></svg><div class="ring-ico"><i class="devicon-php-plain colored"></i></div></div>
+              <div class="sk-nm">PHP</div>
+              <div class="sk-sub">RBAC · Server Apps</div>
+              <div class="sk-pct">86%</div>
+            </div>
+            <div class="sk-card" data-cat="backend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#68a063" data-pct="82" /></svg><div class="ring-ico"><i class="devicon-nodejs-plain colored"></i></div></div>
+              <div class="sk-nm">Node.js</div>
+              <div class="sk-sub">REST APIs · Express</div>
+              <div class="sk-pct">82%</div>
+            </div>
+            <div class="sk-card" data-cat="backend">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#22d3ee" data-pct="80" /></svg><div class="ring-ico"><i class="devicon-flutter-plain colored"></i></div></div>
+              <div class="sk-nm">Flutter &amp; Dart</div>
+              <div class="sk-sub">Android · Desktop</div>
+              <div class="sk-pct">80%</div>
+            </div>
+            <div class="sk-card" data-cat="database">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#00758f" data-pct="88" /></svg><div class="ring-ico"><i class="devicon-mysql-plain colored"></i></div></div>
+              <div class="sk-nm">MySQL</div>
+              <div class="sk-sub">Relational · Schemas</div>
+              <div class="sk-pct">88%</div>
+            </div>
+            <div class="sk-card" data-cat="database">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#fbbf24" data-pct="88" /></svg><div class="ring-ico"><i class="devicon-firebase-plain colored"></i></div></div>
+              <div class="sk-nm">Firebase</div>
+              <div class="sk-sub">Firestore · Auth</div>
+              <div class="sk-pct">88%</div>
+            </div>
+            <div class="sk-card" data-cat="database">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#3ecf8e" data-pct="84" /></svg><div class="ring-ico"><i class="devicon-supabase-plain colored"></i></div></div>
+              <div class="sk-nm">Supabase / Mongo</div>
+              <div class="sk-sub">Postgres · RPC</div>
+              <div class="sk-pct">84%</div>
+            </div>
+            <div class="sk-card" data-cat="ai">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#a855f7" data-pct="90" /></svg><div class="ring-ico"><i class="fa-solid fa-brain" style="color:#a855f7"></i></div></div>
+              <div class="sk-nm">Agentic AI</div>
+              <div class="sk-sub">LLMs · Tool Chains</div>
+              <div class="sk-pct">90%</div>
+            </div>
+            <div class="sk-card" data-cat="ai">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#00d4ff" data-pct="92" /></svg><div class="ring-ico"><i class="fa-solid fa-robot" style="color:#00d4ff"></i></div></div>
+              <div class="sk-nm">Prompt Eng.</div>
+              <div class="sk-sub">Reasoning · Agents</div>
+              <div class="sk-pct">92%</div>
+            </div>
+            <div class="sk-card" data-cat="ai">
+              <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 82 82"><circle class="ring-bg" cx="41" cy="41" r="36" /><circle class="ring-fill" cx="41" cy="41" r="36" stroke="#f05032" data-pct="90" /></svg><div class="ring-ico"><i class="devicon-git-plain colored"></i></div></div>
+              <div class="sk-nm">Git &amp; Vercel</div>
+              <div class="sk-sub">CI/CD · Linux</div>
+              <div class="sk-pct">90%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT V: SELF-DRAWING LASER TIMELINE -->
+  <section class="section exp-sec" id="experience">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Academic &amp; Career Journey</div>
+        <h2 class="sec-h">My <span class="gt">Journey</span></h2>
+        <p class="sec-p">From BCA foundations at VNSGU to pursuing MCA at GTU while shipping full-stack &amp; AI systems.</p>
+        <div class="divl"></div>
+      </div>
+
+      <div class="tl">
+        <div class="tl-track" aria-hidden="true"><div class="tl-beam" id="tlBeam"></div></div>
+
+        <div class="tl-i">
+          <div class="tl-dot active-now"></div>
+          <div class="tl-c">
+            <div class="tl-dt now"><i class="fa-solid fa-circle-dot"></i> 2026 — Present · Current</div>
+            <div class="tl-ti">Master of Computer Applications (MCA)</div>
+            <div class="tl-co">Gujarat Technological University (GTU)</div>
+            <div class="tl-de">Currently pursuing MCA at GTU, advancing skills in distributed software architecture, cloud-native systems, algorithms, and applied Artificial Intelligence.</div>
+            <div class="tl-tags">
+              <span class="tl-tag"><i class="fa-solid fa-graduation-cap"></i> MCA @ GTU</span>
+              <span class="tl-tag"><i class="fa-solid fa-diagram-project"></i> Software Architecture</span>
+              <span class="tl-tag"><i class="fa-solid fa-brain"></i> Applied AI</span>
+              <span class="tl-tag"><i class="fa-solid fa-cloud"></i> Cloud Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-i">
+          <div class="tl-dot active-now"></div>
+          <div class="tl-c">
+            <div class="tl-dt now"><i class="fa-regular fa-calendar"></i> Mar 2026 — Present</div>
+            <div class="tl-ti">Agentic AI &amp; Full-Stack Builder</div>
+            <div class="tl-co">Independent Products &amp; GitHub Open Source</div>
+            <div class="tl-de">Architecting and deploying live applications on Vercel &amp; GitHub Pages—including <em>EL AI Studio</em>, <em>heyo.</em>, <em>EARTH 3D</em>, <em>WorkFlow Pro</em>, <em>SpendTracker Pro</em>, and <em>Jarvis AI</em>.</div>
+            <div class="tl-tags">
+              <span class="tl-tag"><i class="devicon-react-original colored"></i> React &amp; Three.js</span>
+              <span class="tl-tag"><i class="devicon-supabase-plain colored"></i> Supabase &amp; Firebase</span>
+              <span class="tl-tag"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
+              <span class="tl-tag"><i class="fa-solid fa-robot"></i> Agentic AI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-i">
+          <div class="tl-dot"></div>
+          <div class="tl-c">
+            <div class="tl-dt"><i class="fa-regular fa-calendar"></i> Oct 2025 — Nov 2025 (120 Hours)</div>
+            <div class="tl-ti">Web Development Intern</div>
+            <div class="tl-co">Thats End Technology · Chikhli, Gujarat</div>
+            <div class="tl-de">Completed an intensive 120-hour training internship with a "Very Good" rating, building reusable React UI components, structured data mapping, and mobile-first responsive layouts.</div>
+            <div class="tl-tags">
+              <span class="tl-tag"><i class="devicon-react-original colored"></i> React.js</span>
+              <span class="tl-tag"><i class="fa-solid fa-cubes"></i> Props &amp; State</span>
+              <span class="tl-tag"><i class="fa-solid fa-display"></i> Responsive UI</span>
+              <span class="tl-tag"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-i">
+          <div class="tl-dot"></div>
+          <div class="tl-c">
+            <div class="tl-dt"><i class="fa-regular fa-calendar"></i> 2023 — 2026</div>
+            <div class="tl-ti">Bachelor of Computer Applications (BCA)</div>
+            <div class="tl-co">Veer Narmad South Gujarat University (VNSGU)</div>
+            <div class="tl-de">Graduated in 2026 with core expertise in DBMS (MySQL), PHP, ASP.NET, Linux, and Software Engineering—shipping flagship platforms like Habibi Airways and Royale Vista HMS.</div>
+            <div class="tl-tags">
+              <span class="tl-tag"><i class="devicon-mysql-plain colored"></i> DBMS (MySQL)</span>
+              <span class="tl-tag"><i class="devicon-php-plain colored"></i> PHP</span>
+              <span class="tl-tag"><i class="fa-solid fa-gears"></i> Software Engineering</span>
+              <span class="tl-tag"><i class="devicon-linux-plain"></i> Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VI: CINEMA SHOWREEL STAGE + 14 PROJECT GRID -->
+  <section class="section proj-sec" id="projects">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Cinema Showreel &amp; GitHub Catalog</div>
+        <h2 class="sec-h">Featured <span class="gt">Projects</span></h2>
+        <p class="sec-p">Live interactive trailer showcase and all 14 key repositories from <a href="https://github.com/AyaanKhalifa" target="_blank" rel="noopener" style="color:var(--c1);text-decoration:underline;">github.com/AyaanKhalifa</a>.</p>
+        <div class="divl"></div>
+      </div>
+
+      <!-- Cinema Showreel Trailer Stage -->
+      <div class="cinema-stage gsap-up" id="cinemaStage">
+        <div class="cinema-bar">
+          <div class="cinema-title-wrap">
+            <span class="cinema-live-pill">● SHOWREEL</span>
+            <span>Interactive Project Trailer · Auto-advancing</span>
+          </div>
+          <div class="cinema-ctrl">
+            <button type="button" class="cbtn" id="cinemaPrev" aria-label="Previous featured project"><i class="fa-solid fa-backward-step"></i></button>
+            <button type="button" class="cbtn" id="cinemaPlayBtn" aria-label="Play or pause reel"><i class="fa-solid fa-pause"></i></button>
+            <button type="button" class="cbtn" id="cinemaNext" aria-label="Next featured project"><i class="fa-solid fa-forward-step"></i></button>
+          </div>
+        </div>
+        <div class="cinema-progress-track"><div class="cinema-progress-fill" id="cinemaProgress"></div></div>
+        <div class="cinema-grid">
+          <div class="cinema-screen" id="cinemaScreen"></div>
+          <div class="cinema-meta" id="cinemaMeta"></div>
+        </div>
+        <div class="cinema-thumbs" id="cinemaThumbs"></div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="proj-controls">
+        <div class="fbar" id="projFilters">
+          <button class="fb on" data-f="all"><i class="fa-solid fa-border-all"></i> All <span class="fb-cnt" id="cnt-all">0</span></button>
+          <button class="fb" data-f="fullstack"><i class="fa-solid fa-layer-group"></i> Full-Stack <span class="fb-cnt" id="cnt-fullstack">0</span></button>
+          <button class="fb" data-f="ai3d"><i class="fa-solid fa-brain"></i> AI &amp; 3D <span class="fb-cnt" id="cnt-ai3d">0</span></button>
+          <button class="fb" data-f="frontend"><i class="fa-solid fa-palette"></i> Frontend &amp; Client <span class="fb-cnt" id="cnt-frontend">0</span></button>
+          <button class="fb" data-f="mobile"><i class="fa-solid fa-mobile-screen-button"></i> Mobile &amp; Tools <span class="fb-cnt" id="cnt-mobile">0</span></button>
+        </div>
+        <div class="proj-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="projSearch" placeholder="Search projects, React, PHP, Three.js..." aria-label="Search projects">
+        </div>
+      </div>
+
+      <div class="pg" id="projGrid"></div>
+      <div class="proj-empty" id="projEmpty">No projects matched your filter. Try clearing the search query.</div>
+
+      <div class="proj-more-wrap">
+        <button class="btn btn-o" id="toggleAllProj">Show All Projects <span class="arr">↓</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELEMETRY, SYSTEM ARCHITECTURE & CODE CRAFT -->
+  <section class="section arch-sec" id="architecture">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Engineering Telemetry &amp; Architecture</div>
+        <h2 class="sec-h">System <span class="gt">Blueprint</span></h2>
+        <p class="sec-p">Language DNA, ship-velocity heatmap, interactive 4-tier architecture explorer, and real production code patterns.</p>
+        <div class="divl"></div>
+      </div>
+
+      <div class="tele-bento">
+        <div class="tele-card gsap-up">
+          <div class="tele-hdr">
+            <h3><i class="fa-solid fa-dna"></i> Language DNA Matrix</h3>
+            <span class="tele-tag">25+ GitHub Repos</span>
+          </div>
+          <div class="dna-list" id="dnaList"></div>
+        </div>
+
+        <div class="tele-card gsap-up">
+          <div class="tele-hdr">
+            <h3><i class="fa-solid fa-fire"></i> Ship Velocity Heatmap</h3>
+            <span class="tele-tag">26-Week Activity</span>
+          </div>
+          <div class="heatmap-wrap">
+            <div class="heatmap-grid" id="heatmapGrid"></div>
+          </div>
+          <div class="heatmap-foot">
+            <span id="hmHoverLabel">Hover any cell to inspect weekly velocity</span>
+            <div class="hm-legend">
+              Less <span style="background:rgba(148,160,196,0.1)"></span><span class="hm-l1"></span><span class="hm-l2"></span><span class="hm-l3"></span><span class="hm-l4"></span> More
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-blueprint gsap-up">
+        <div class="tele-hdr">
+          <h3><i class="fa-solid fa-diagram-project"></i> Interactive Full-Stack &amp; AI Architecture</h3>
+          <span class="tele-tag">Click any tier to inspect</span>
+        </div>
+        <div class="arch-nodes" id="archNodes"></div>
+        <div class="arch-inspector">
+          <div class="arch-inspector-text" id="archInspectorText"></div>
+          <button type="button" class="pact pact-live open-resume-btn"><i class="fa-solid fa-file-lines"></i> View Full CV</button>
+        </div>
+      </div>
+
+      <div class="tele-card gsap-up" style="margin-top:2rem;">
+        <div class="tele-hdr">
+          <h3><i class="fa-solid fa-code"></i> Live Code Craft Showcase</h3>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span class="tele-tag" id="codeLangBadge">JavaScript</span>
+            <button type="button" class="term-chip" id="copyCodeBtn"><i class="fa-solid fa-copy"></i> Copy Code</button>
+          </div>
+        </div>
+        <div class="sk-tabs" id="codeTabs" style="justify-content:flex-start;margin-bottom:1rem;"></div>
+        <pre style="margin:0;padding:1.15rem;border-radius:14px;background:#050713;border:1px solid var(--border);overflow-x:auto;font-family:var(--mono);font-size:0.78rem;line-height:1.65;color:#cbd5e1;"><code id="codeSnippetPre"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LIVE LAB PLAYGROUND -->
+  <section class="section lab-sec" id="livelab">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Interactive Engineering Playground</div>
+        <h2 class="sec-h">Live <span class="gt">Sandbox Lab</span></h2>
+        <p class="sec-p">Test mini interactive engines inspired by my real builds—Agentic AI router, Glassmorphism CSS studio, Payroll estimator, and Neural SVG flow.</p>
+        <div class="divl"></div>
+      </div>
+
+      <div class="lab-tabs" id="labTabs">
+        <button type="button" class="lab-tab on" data-lab="ai"><i class="fa-solid fa-robot"></i> Agentic AI Simulator</button>
+        <button type="button" class="lab-tab" data-lab="glass"><i class="fa-solid fa-wand-magic-sparkles"></i> Glassmorphism Studio</button>
+        <button type="button" class="lab-tab" data-lab="calc"><i class="fa-solid fa-calculator"></i> Payroll Estimator</button>
+        <button type="button" class="lab-tab" data-lab="flow"><i class="fa-solid fa-diagram-project"></i> Neural Data Flow</button>
+      </div>
+
+      <div class="lab-stage gsap-up">
+        <!-- Panel 1: Agentic AI Simulator -->
+        <div class="lab-panel on" id="lab-ai">
+          <div class="lab-grid">
+            <div class="lab-box">
+              <h3><i class="fa-solid fa-terminal"></i> Prompt &amp; Tool Trigger</h3>
+              <p style="font-size:0.88rem;color:var(--muted);">Simulate how EL AI &amp; Jarvis classify user prompts into backend tool calls:</p>
+              <div class="ai-prompt-chips">
+                <button type="button" class="ai-chip" data-prompt="Book a flight Surat to Dubai">Flight Booking (Habibi)</button>
+                <button type="button" class="ai-chip" data-prompt="Generate QR intro for 30s">QR Intro (heyo.)</button>
+                <button type="button" class="ai-chip" data-prompt="Check hotel room 204">Hotel Check (Royale Vista)</button>
+              </div>
+              <div class="ai-input-bar">
+                <input type="text" id="aiSimInput" value="Book a flight Surat to Dubai" aria-label="Agentic prompt input">
+                <button type="button" class="btn btn-p" style="padding:0.7rem 1.2rem;" id="aiSimRun">Run Agent</button>
+              </div>
+            </div>
+            <div class="lab-box">
+              <h3><i class="fa-solid fa-bolt"></i> Live Execution Trace</h3>
+              <div class="ai-trace" id="aiSimTrace"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Glassmorphism Studio -->
+        <div class="lab-panel" id="lab-glass">
+          <div class="lab-grid">
+            <div class="lab-box">
+              <h3><i class="fa-solid fa-sliders"></i> Glass Card Controls</h3>
+              <div class="glass-controls">
+                <div class="gc-row">
+                  <label>Backdrop Blur <span id="gBlurVal">18px</span></label>
+                  <input type="range" id="gBlur" min="2" max="36" value="18">
+                </div>
+                <div class="gc-row">
+                  <label>Surface Opacity <span id="gAlphaVal">0.38</span></label>
+                  <input type="range" id="gAlpha" min="8" max="80" value="38">
+                </div>
+                <div class="gc-row">
+                  <label>Accent Hue <span id="gHueVal">265deg</span></label>
+                  <input type="range" id="gHue" min="160" max="340" value="265">
+                </div>
+              </div>
+              <div class="glass-code-out" id="glassCodeOut"></div>
+              <button type="button" class="btn btn-o" id="copyGlassCssBtn"><i class="fa-solid fa-copy"></i> Copy CSS</button>
+            </div>
+            <div class="glass-stage-bg">
+              <div class="glass-preview-card" id="glassPreviewCard">
+                <h4>Glassmorphism · UI Lab</h4>
+                <p>Real-time CSS glassmorphism tuned with backdrop-filter, translucent borders, and dynamic neon hue.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: WorkFlow Pro Payroll Estimator -->
+        <div class="lab-panel" id="lab-calc">
+          <div class="lab-grid">
+            <div class="lab-box">
+              <h3><i class="fa-solid fa-clock"></i> WorkFlow Pro Payroll Logic</h3>
+              <div class="calc-grid">
+                <div class="calc-field">
+                  <label for="calcHours">Hours Worked</label>
+                  <input type="number" id="calcHours" value="160" min="0">
+                </div>
+                <div class="calc-field">
+                  <label for="calcRate">Hourly Rate (₹)</label>
+                  <input type="number" id="calcRate" value="250" min="0">
+                </div>
+                <div class="calc-field">
+                  <label for="calcBonus">Overtime / Bonus (₹)</label>
+                  <input type="number" id="calcBonus" value="2500" min="0">
+                </div>
+                <div class="calc-field">
+                  <label for="calcDeduct">Fines / Leave (₹)</label>
+                  <input type="number" id="calcDeduct" value="500" min="0">
+                </div>
+              </div>
+            </div>
+            <div class="calc-result-card">
+              <span class="tele-tag" style="align-self:flex-start;">Live Calculated Payout</span>
+              <div class="calc-big" id="calcNetOut">₹42,000</div>
+              <p id="calcBreakOut" style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);"></p>
+              <a href="https://job-sal.vercel.app" target="_blank" rel="noopener" class="btn btn-p" style="align-self:flex-start;padding:0.65rem 1.25rem;font-size:0.84rem;">Open WorkFlow Pro ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Animated Neural SVG Flow -->
+        <div class="lab-panel" id="lab-flow">
+          <div class="svg-flow-wrap">
+            <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated system data flow diagram">
+              <defs>
+                <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7c3aed" />
+                  <stop offset="50%" stop-color="#00d4ff" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <path d="M165 110 C220 110, 220 110, 275 110" stroke="url(#flowGrad)" stroke-width="3" fill="none" class="flow-pulse" />
+              <path d="M435 110 C490 110, 490 60, 545 60" stroke="url(#flowGrad)" stroke-width="3" fill="none" class="flow-pulse" />
+              <path d="M435 110 C490 110, 490 160, 545 160" stroke="url(#flowGrad)" stroke-width="3" fill="none" class="flow-pulse" />
+              <path d="M705 60 C745 60, 745 110, 765 110" stroke="#00d4ff" stroke-width="2.5" fill="none" class="flow-pulse" />
+              <path d="M705 160 C745 160, 745 110, 765 110" stroke="#10b981" stroke-width="2.5" fill="none" class="flow-pulse" />
+
+              <rect x="15" y="68" width="150" height="84" rx="16" fill="#0c1026" stroke="#7c3aed" stroke-width="1.5" />
+              <text x="90" y="102" fill="#eef2ff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Client UI</text>
+              <text x="90" y="124" fill="#98a4c7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">React · Three.js</text>
+
+              <rect x="275" y="68" width="160" height="84" rx="16" fill="#0c1026" stroke="#00d4ff" stroke-width="1.5" />
+              <text x="355" y="102" fill="#eef2ff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">API Gateway</text>
+              <text x="355" y="124" fill="#98a4c7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">FastAPI · PHP · Node</text>
+
+              <rect x="545" y="22" width="160" height="76" rx="16" fill="#0c1026" stroke="#ff2d78" stroke-width="1.5" />
+              <text x="625" y="54" fill="#eef2ff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Agentic AI</text>
+              <text x="625" y="75" fill="#98a4c7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">LLMs · Prompt Chains</text>
+
+              <rect x="545" y="122" width="160" height="76" rx="16" fill="#0c1026" stroke="#10b981" stroke-width="1.5" />
+              <text x="625" y="154" fill="#eef2ff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Data Layer</text>
+              <text x="625" y="175" fill="#98a4c7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Supabase · Firebase · SQL</text>
+
+              <circle cx="805" cy="110" r="36" fill="#0c1026" stroke="#a855f7" stroke-width="2" />
+              <text x="805" y="114" fill="#00d4ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">60FPS</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS & ACADEMIC ROADMAP -->
+  <section class="section cred-sec" id="credentials">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Education &amp; Certifications</div>
+        <h2 class="sec-h">Education &amp; <span class="gt">Credentials</span></h2>
+        <p class="sec-p">Academic milestones, intensive industry internship, and specialized full-stack &amp; AI coursework.</p>
+        <div class="divl"></div>
+      </div>
+      <div class="cred-grid" id="credGrid"></div>
+    </div>
+  </section>
+
+  <!-- ACT VII: SERVICES -->
+  <section class="section svc-sec" id="services">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Services</div>
+        <h2 class="sec-h">What I <span class="gt">Build</span></h2>
+        <p class="sec-p">End-to-end engineering from animated 3D frontends to resilient backends and AI automation.</p>
+        <div class="divl"></div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="sc">
+          <div class="sc-ico"><i class="fa-solid fa-layer-group" style="color:var(--v2)"></i></div>
+          <h3 class="sc-tt">Full-Stack Web Apps</h3>
+          <p class="sc-de">Scalable applications using React, TypeScript, PHP, Node.js, Firebase, Supabase, and MySQL.</p>
+          <ul class="sc-lst">
+            <li class="sc-li"><i class="fa-solid fa-check"></i> React / TypeScript SPAs</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> PHP / FastAPI / Node Backends</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Auth, RBAC &amp; Real-Time DBs</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> PDF/Excel Reports &amp; Dashboards</li>
+          </ul>
+        </div>
+        <div class="sc">
+          <div class="sc-ico"><i class="fa-solid fa-robot" style="color:var(--c1)"></i></div>
+          <h3 class="sc-tt">AI &amp; 3D WebGL Experiences</h3>
+          <p class="sc-de">Agentic AI assistants, prompt engineering pipelines, and interactive Three.js / GSAP worlds.</p>
+          <ul class="sc-lst">
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Agentic AI Systems (EL / Jarvis)</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Three.js Shaders &amp; 3D Scenes</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> GSAP &amp; Lenis Motion Systems</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Python Workflow Automation</li>
+          </ul>
+        </div>
+        <div class="sc">
+          <div class="sc-ico"><i class="fa-solid fa-palette" style="color:var(--g1)"></i></div>
+          <h3 class="sc-tt">UI/UX &amp; Cross-Platform</h3>
+          <p class="sc-de">High-converting storefronts, agency sites, and Flutter/Capacitor apps crafted for speed.</p>
+          <ul class="sc-lst">
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Modern Glass &amp; Motion UI</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Tailwind CSS &amp; GSAP Animations</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Flutter &amp; Capacitor Mobile Apps</li>
+            <li class="sc-li"><i class="fa-solid fa-check"></i> Accessible Semantic Markup</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section tes-sec" id="testimonials">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Testimonials</div>
+        <h2 class="sec-h">What People <span class="gt">Say</span></h2>
+        <div class="divl"></div>
+      </div>
+      <div class="tes-sl gsap-up">
+        <div class="tes-tr" id="tesTr">
+          <div class="tes-ca">
+            <div class="tes-q">"</div>
+            <div class="tes-st">★★★★★</div>
+            <p class="tes-tx">Ayaan delivered an exceptionally polished airline booking platform. His attention to UX detail and ability to integrate complex real-time features was remarkable.</p>
+            <div class="tes-au">
+              <div class="tes-av">RK</div>
+              <div class="tes-in"><h4>Rajan Kapoor</h4><span>Product Manager, TravelTech Solutions</span></div>
+            </div>
+          </div>
+          <div class="tes-ca">
+            <div class="tes-q">"</div>
+            <div class="tes-st">★★★★★</div>
+            <p class="tes-tx">His Agentic AI framework completely transformed our workflow automation. The system understands context, handles tool chains cleanly, and runs reliably.</p>
+            <div class="tes-au">
+              <div class="tes-av">SM</div>
+              <div class="tes-in"><h4>Sara Mehta</h4><span>CTO, AI Ventures Inc.</span></div>
+            </div>
+          </div>
+          <div class="tes-ca">
+            <div class="tes-q">"</div>
+            <div class="tes-st">★★★★★</div>
+            <p class="tes-tx">Ayaan's technical breadth is rare. He bridged our React frontend with a complex PHP and MySQL backend seamlessly while keeping the UI fast and intuitive.</p>
+            <div class="tes-au">
+              <div class="tes-av">AP</div>
+              <div class="tes-in"><h4>Ankit Patel</h4><span>Founder, WebCraft Studio</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tes-nav">
+          <button class="tb" id="tPrev" aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="tdots">
+            <div class="td2 on"></div>
+            <div class="td2"></div>
+            <div class="td2"></div>
+          </div>
+          <button class="tb" id="tNext" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECRUITER FAQ -->
+  <section class="section faq-sec" id="faq">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Quick Answers</div>
+        <h2 class="sec-h">Frequently <span class="gt">Asked</span></h2>
+        <p class="sec-p">Everything recruiters and clients ask before starting a project or role conversation.</p>
+        <div class="divl"></div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section con-sec" id="contact">
+    <div class="container">
+      <div class="sec-hdr c gsap-up">
+        <div class="sec-tag">Contact</div>
+        <h2 class="sec-h">Let's <span class="gt">Connect</span></h2>
+        <p class="sec-p">Open for internships, full-stack roles, freelance builds, and MCA/AI collaborations.</p>
+        <div class="divl"></div>
+      </div>
+
+      <div class="con-grid">
+        <div class="con-inf gsap-up">
+          <h3>Ready to build something extraordinary?</h3>
+          <p>Reach out via email, WhatsApp, or the form—I usually respond within a few hours.</p>
+          <button type="button" class="con-it copy-email-btn" data-email="ayaankhalifa4432@gmail.com">
+            <div class="ci-ico"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="ci-l">Email (Click to Copy)</div>
+              <div class="ci-v">ayaankhalifa4432@gmail.com</div>
+            </div>
+          </button>
+          <a href="https://wa.me/918799097673" target="_blank" rel="noopener" class="con-it">
+            <div class="ci-ico"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <div class="ci-l">WhatsApp</div>
+              <div class="ci-v">+91 87990 97673</div>
+            </div>
+          </a>
+          <a href="https://github.com/AyaanKhalifa" target="_blank" rel="noopener" class="con-it">
+            <div class="ci-ico"><i class="fa-brands fa-github"></i></div>
+            <div>
+              <div class="ci-l">GitHub</div>
+              <div class="ci-v">github.com/AyaanKhalifa</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/ayaan-khalifa-8184ba357" target="_blank" rel="noopener" class="con-it">
+            <div class="ci-ico"><i class="fa-brands fa-linkedin"></i></div>
+            <div>
+              <div class="ci-l">LinkedIn</div>
+              <div class="ci-v">ayaan-khalifa-8184ba357</div>
+            </div>
+          </a>
+          <div class="con-it">
+            <div class="ci-ico"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="ci-l">Education &amp; Location</div>
+              <div class="ci-v">MCA @ GTU · Gujarat, India (Remote Ready)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="con-fw gsap-up">
+          <form id="conForm" novalidate>
+            <div class="fr">
+              <div class="fg">
+                <label class="fl" for="nm">Your Name</label>
+                <input class="fi" type="text" id="nm" placeholder="John Doe" autocomplete="name">
+                <div class="fe" id="nmE"></div>
+              </div>
+              <div class="fg">
+                <label class="fl" for="em">Email Address</label>
+                <input class="fi" type="email" id="em" placeholder="john@example.com" autocomplete="email">
+                <div class="fe" id="emE"></div>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl" for="sb">Subject</label>
+              <input class="fi" type="text" id="sb" placeholder="Project Inquiry / Opportunity">
+              <div class="fe" id="sbE"></div>
+            </div>
+            <div class="fg">
+              <label class="fl" for="ms">Message</label>
+              <textarea class="fi" id="ms" rows="5" placeholder="Tell me about your project or role..."></textarea>
+              <div class="fe" id="msE"></div>
+            </div>
+            <button class="fsub" id="subBtn" type="submit"><i class="fa-solid fa-paper-plane"></i>&nbsp; Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="fg2">
+        <div class="fbrand">
+          <h3>Ayaan.</h3>
+          <p>Full-Stack Developer, 3D Web Creator &amp; Agentic AI Engineer crafting fast, scalable digital products.</p>
+          <div class="fsoc">
+            <a href="https://github.com/AyaanKhalifa" target="_blank" rel="noopener" class="fs-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/in/ayaan-khalifa-8184ba357" target="_blank" rel="noopener" class="fs-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://x.com/_Ayaan_Khalifa" target="_blank" rel="noopener" class="fs-btn" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="mailto:ayaankhalifa4432@gmail.com" class="fs-btn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://wa.me/918799097673" target="_blank" rel="noopener" class="fs-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="fcol">
+          <h4>Navigate</h4>
+          <a href="#hero"><i class="fa-solid fa-house"></i> Home</a>
+          <a href="#about"><i class="fa-solid fa-user"></i> About &amp; Terminal</a>
+          <a href="#skills"><i class="fa-solid fa-code"></i> Tech Orbit</a>
+          <a href="#experience"><i class="fa-solid fa-timeline"></i> Journey</a>
+          <a href="#projects"><i class="fa-solid fa-film"></i> Cinema Reel</a>
+        </div>
+        <div class="fcol">
+          <h4>Featured Live</h4>
+          <a href="https://elai-sepia.vercel.app" target="_blank" rel="noopener"><i class="fa-solid fa-wand-magic-sparkles"></i> EL AI Studio</a>
+          <a href="https://heyo-sandy.vercel.app" target="_blank" rel="noopener"><i class="fa-solid fa-qrcode"></i> heyo.</a>
+          <a href="https://ayaankhalifa.github.io/earth/" target="_blank" rel="noopener"><i class="fa-solid fa-earth-americas"></i> EARTH 3D</a>
+          <a href="https://ha-jade.vercel.app/" target="_blank" rel="noopener"><i class="fa-solid fa-plane-departure"></i> Habibi Airways</a>
+          <a href="https://job-sal.vercel.app" target="_blank" rel="noopener"><i class="fa-solid fa-clock"></i> WorkFlow Pro</a>
+        </div>
+        <div class="fcol">
+          <h4>Connect</h4>
+          <a href="https://github.com/AyaanKhalifa" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="https://linkedin.com/in/ayaan-khalifa-8184ba357" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a href="https://x.com/_Ayaan_Khalifa" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> X (Twitter)</a>
+          <a href="resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> View Resume PDF</a>
+          <a href="resume.pdf" download="Ayaan_Khalifa_Resume.pdf"><i class="fa-solid fa-file-arrow-down"></i> Download Resume</a>
+          <a href="cv-biodata.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> View Biodata PDF</a>
+          <a href="cv-biodata.pdf" download="Ayaan_Khalifa_CV_Biodata.pdf"><i class="fa-solid fa-id-card"></i> Download Biodata</a>
+          <a href="#contact"><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+        </div>
+      </div>
+      <div class="fbot">
+        <p>© <span id="yr"></span> Ayaan Khalifa · All rights reserved.</p>
+        <p>Press <kbd style="padding:2px 6px;border:1px solid var(--border);border-radius:4px;">Ctrl</kbd> + <kbd style="padding:2px 6px;border:1px solid var(--border);border-radius:4px;">K</kbd> · Click <strong>Showreel</strong> for guided video tour</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="mbg" id="mbg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="mbox" data-lenis-prevent>
+      <button class="mc" id="mc" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="mi" id="mCnt"></div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL -->
+  <div class="mbg" id="cmdBg" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="cmd-box">
+      <div class="cmd-hdr">
+        <i class="fa-solid fa-terminal"></i>
+        <input type="text" id="cmdInput" placeholder="Jump to section, open project, start Showreel, switch theme..." autocomplete="off">
+        <span class="kbd-pill">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList" data-lenis-prevent></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="tIcon"></span><span id="tMsg"></span></div>
+
+  <!-- FLOATING WHATSAPP CHATBOT WIDGET -->
+  <button type="button" class="wa-fab" id="waFab" aria-label="Open WhatsApp Chat Assistant">
+    <span class="wa-label">Chat with me</span>
+    <span class="wa-ico-wrap">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span class="wa-dot" aria-hidden="true"></span>
+    </span>
+  </button>
+
+  <div class="wa-box" id="waBox" role="dialog" aria-label="WhatsApp Assistant">
+    <div class="wa-hdr">
+      <div class="wa-user">
+        <img src="me.jpeg" alt="Ayaan Khalifa" class="wa-avatar">
+        <div>
+          <strong>Ayaan's Assistant</strong>
+          <span><i class="fa-solid fa-circle"></i> Online · WhatsApp &amp; Quick Bot</span>
+        </div>
+      </div>
+      <button type="button" class="wa-close" id="waClose" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="wa-msgs" id="waMsgs" data-lenis-prevent>
+      <div class="wa-msg bot">
+        <p>Hey there! 👋 I'm Ayaan's portfolio assistant. Ask me anything or tap a quick topic below to chat!</p>
+        <span class="wa-time">Now</span>
+      </div>
+    </div>
+    <div class="wa-chips" id="waChips">
+      <button type="button" class="wa-chip" data-q="hire">💼 Hire / Project</button>
+      <button type="button" class="wa-chip" data-q="projects">🚀 Live Projects</button>
+      <button type="button" class="wa-chip" data-q="stack">⚡ Tech Stack</button>
+      <button type="button" class="wa-chip" data-q="resume">📄 Resume / CV</button>
+      <button type="button" class="wa-chip" data-q="edu">🎓 Education</button>
+    </div>
+    <div class="wa-foot">
+      <input type="text" id="waInput" placeholder="Type a message to chat or send on WhatsApp..." autocomplete="off" aria-label="Chat message">
+      <button type="button" class="wa-send-bot" id="waSendBot" title="Ask Assistant"><i class="fa-solid fa-paper-plane"></i></button>
+      <a class="wa-send-direct" id="waDirectLink" href="https://wa.me/918799097673?text=Hi%20Ayaan!%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect." target="_blank" rel="noopener" title="Open directly in WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- FLOATING STUDIO FX CUSTOMIZER -->
+  <button type="button" class="studio-fab" id="studioFab" aria-label="Open Studio FX Customizer">
+    <i class="fa-solid fa-sliders"></i>
+    <span>Studio FX</span>
+  </button>
+
+  <div class="studio-panel" id="studioPanel" data-lenis-prevent aria-label="Visual & Animation Studio Controls">
+    <div class="studio-hdr">
+      <strong><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--c1)"></i> Studio FX HUD</strong>
+      <button type="button" class="mob-close" id="studioClose" style="padding:0.25rem 0.6rem;font-size:0.68rem;">✕</button>
+    </div>
+    <div class="studio-group">
+      <label>Color Theme</label>
+      <div class="studio-pills">
+        <button type="button" class="st-pill on" data-set-theme="cyber">Cyber Neon</button>
+        <button type="button" class="st-pill" data-set-theme="gold">Obsidian Gold</button>
+        <button type="button" class="st-pill" data-set-theme="emerald">Emerald</button>
+        <button type="button" class="st-pill" data-set-theme="light">Frost Light</button>
+      </div>
+    </div>
+    <div class="studio-group">
+      <label>Motion Speed</label>
+      <div class="studio-pills" style="grid-template-columns:repeat(3,1fr);">
+        <button type="button" class="st-pill on" data-speed="normal">Normal</button>
+        <button type="button" class="st-pill" data-speed="hyper">Hyper</button>
+        <button type="button" class="st-pill" data-speed="calm">Calm</button>
+      </div>
+    </div>
+    <div class="studio-group" style="margin-bottom:0;">
+      <label>Visual Layers</label>
+      <div class="studio-toggles">
+        <button type="button" class="st-toggle" id="togVideo">Intro Video Layer <span>ON</span></button>
+        <button type="button" class="st-toggle" id="togWebGL">3D WebGL Galaxy <span>ON</span></button>
+        <button type="button" class="st-toggle" id="togCursor">Magnetic Cursor <span>ON</span></button>
+        <button type="button" class="st-toggle" id="togGrain">Cinema Film Grain <span>ON</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animation & 3D Engine Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- Modular Portfolio Scripts -->
+  <script src="js/projects-data.js"></script>
+  <script src="js/webgl-scene.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/interactive-lab.js"></script>
+  <script src="js/cinematic-fx.js"></script>
+</body>
+
+</html>
