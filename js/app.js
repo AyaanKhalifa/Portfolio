@@ -720,7 +720,7 @@
     // 1. Web3Forms Free Key (250 emails/mo free at https://web3forms.com/#start — no card needed)
     // 2. Google Apps Script Web App URL (100% free forever via your own Gmail)
     const WEB3FORMS_KEY = '';
-    const GOOGLE_SCRIPT_URL = '';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdAorfXNJCHR4Y2swq-3hiDQlhUFBeKX5DRTwjNgH3gqsU2dtV4x4Yexb8kwHltdEAlA/exec';
     const TARGET_EMAIL = 'ayaankhalifa4432@gmail.com';
     const TARGET_WA = '918799097673';
 
