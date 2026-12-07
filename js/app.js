@@ -716,8 +716,11 @@
     const fbMail = $('fbMailto');
     const fbCopy = $('fbCopy');
 
-    // Optional: add a free Web3Forms key (https://web3forms.com) for 100% reliable background email
+    // Free Tier Relay Options (pick either 100% free option below):
+    // 1. Web3Forms Free Key (250 emails/mo free at https://web3forms.com/#start — no card needed)
+    // 2. Google Apps Script Web App URL (100% free forever via your own Gmail)
     const WEB3FORMS_KEY = '';
+    const GOOGLE_SCRIPT_URL = '';
     const TARGET_EMAIL = 'ayaankhalifa4432@gmail.com';
     const TARGET_WA = '918799097673';
 
@@ -802,8 +805,21 @@
       const { name, email, subject, message } = getFormattedPayload();
       let sent = false;
 
-      // Primary 1: Web3Forms (if configured)
-      if (WEB3FORMS_KEY) {
+      // Primary 1: Google Apps Script (100% free, unlimited personal Gmail relay)
+      if (!sent && GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name, email, subject, message })
+          });
+          sent = true;
+        } catch {}
+      }
+
+      // Primary 2: Web3Forms Free Tier (if configured)
+      if (!sent && WEB3FORMS_KEY) {
         try {
           await postWithTimeout('https://api.web3forms.com/submit', {
             method: 'POST',
@@ -814,7 +830,7 @@
         } catch {}
       }
 
-      // Primary 2: FormSubmit AJAX relay (strict HTTP + JSON status check)
+      // Primary 3: FormSubmit AJAX relay (strict HTTP + JSON status check)
       if (!sent) {
         try {
           await postWithTimeout(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
