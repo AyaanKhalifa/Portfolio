@@ -706,10 +706,21 @@
     setInterval(() => goT((ti + 1) % dots.length), 6000);
   })();
 
-  /* ── 14. CONTACT FORM ───────────────────────────────────────────────────── */
+  /* ── 14. CONTACT FORM (MULTI-RELAY + INSTANT PRE-FILLED FALLBACK) ──────── */
   (() => {
     const form = $('conForm');
     const sub = $('subBtn');
+    const fallbackBox = $('conFallback');
+    const fbWa = $('fbWhatsapp');
+    const fbGm = $('fbGmail');
+    const fbMail = $('fbMailto');
+    const fbCopy = $('fbCopy');
+
+    // Optional: add a free Web3Forms key (https://web3forms.com) for 100% reliable background email
+    const WEB3FORMS_KEY = '';
+    const TARGET_EMAIL = 'ayaankhalifa4432@gmail.com';
+    const TARGET_WA = '918799097673';
+
     const fields = [
       { id: 'nm', err: 'nmE', fn: (v) => v.length >= 2, msg: 'Please enter at least 2 characters.' },
       { id: 'em', err: 'emE', fn: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg: 'Please enter a valid email address.' },
@@ -728,7 +739,54 @@
       return ok;
     };
 
+    const getFormattedPayload = () => {
+      const name = $('nm').value.trim();
+      const email = $('em').value.trim();
+      const subject = $('sb').value.trim();
+      const message = $('ms').value.trim();
+      const body = `Hi Ayaan,\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`;
+      return { name, email, subject, message, body };
+    };
+
+    const updateFallbackLinks = () => {
+      const { name, email, subject, message, body } = getFormattedPayload();
+      if (fbWa) {
+        const waText = `Hi Ayaan! *Portfolio Contact*%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Subject:* ${encodeURIComponent(subject)}%0A*Message:* ${encodeURIComponent(message)}`;
+        fbWa.href = `https://wa.me/${TARGET_WA}?text=${waText}`;
+      }
+      if (fbGm) {
+        fbGm.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TARGET_EMAIL)}&su=${encodeURIComponent(`[Portfolio] ${subject}`)}&body=${encodeURIComponent(body)}`;
+      }
+      if (fbMail) {
+        fbMail.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(`[Portfolio] ${subject}`)}&body=${encodeURIComponent(body)}`;
+      }
+    };
+
+    if (fbCopy) {
+      fbCopy.addEventListener('click', () => {
+        const { body } = getFormattedPayload();
+        navigator.clipboard?.writeText(`To: ${TARGET_EMAIL}\n\n${body}`);
+        showToast('Formatted message & email copied!', 'ok');
+      });
+    }
+
     fields.forEach((f) => $(f.id).addEventListener('input', () => validate(f)));
+
+    const postWithTimeout = async (url, options, timeoutMs = 5500) => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: ctrl.signal });
+        let data = {};
+        try { data = await res.json(); } catch {}
+        if (!res.ok || data.success === false || data.success === 'false') {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -736,29 +794,51 @@
         showToast('Please check the highlighted fields.', 'er');
         return;
       }
+
+      if (fallbackBox) fallbackBox.hidden = true;
       sub.disabled = true;
       sub.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Sending...';
-      try {
-        await fetch('https://formsubmit.co/ajax/ayaankhalifa4432@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name: $('nm').value,
-            email: $('em').value,
-            subject: $('sb').value,
-            message: $('ms').value,
-            _captcha: false
-          })
-        });
+
+      const { name, email, subject, message } = getFormattedPayload();
+      let sent = false;
+
+      // Primary 1: Web3Forms (if configured)
+      if (WEB3FORMS_KEY) {
+        try {
+          await postWithTimeout('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, name, email, subject, message })
+          });
+          sent = true;
+        } catch {}
+      }
+
+      // Primary 2: FormSubmit AJAX relay (strict HTTP + JSON status check)
+      if (!sent) {
+        try {
+          await postWithTimeout(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name, email, subject, message, _captcha: false })
+          });
+          sent = true;
+        } catch {}
+      }
+
+      if (sent) {
         showToast("Message sent! I'll reply soon 🚀", 'ok');
         form.reset();
         fields.forEach((f) => {
           $(f.id).classList.remove('err');
           $(f.err).textContent = '';
         });
-      } catch {
-        showToast('Could not send via form. Try WhatsApp or Copy Email.', 'er');
+      } else {
+        updateFallbackLinks();
+        if (fallbackBox) fallbackBox.hidden = false;
+        showToast('Mail relay offline — click WhatsApp or Gmail below to send instantly!', 'in');
       }
+
       sub.disabled = false;
       sub.innerHTML = '<i class="fa-solid fa-paper-plane"></i>&nbsp; Send Message';
     });

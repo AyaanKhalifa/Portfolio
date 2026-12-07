@@ -2436,6 +2436,71 @@ body.cur-view #curOuter {
 .fsub:hover { transform: translateY(-2px); }
 .fsub:disabled { opacity: 0.65; cursor: not-allowed; }
 
+.con-fallback {
+  margin-top: 1.15rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--r16);
+  background: color-mix(in srgb, var(--v1) 9%, var(--bg2));
+  border: 1px solid color-mix(in srgb, var(--c1) 35%, var(--border));
+  animation: cfSlideIn 0.35s var(--ease) both;
+}
+
+.con-fallback[hidden] { display: none; }
+
+@keyframes cfSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cf-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+}
+
+.cf-head i { color: var(--c1); }
+
+.cf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.cf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--r12);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: transform 0.2s var(--spring), border-color 0.2s, background 0.2s;
+}
+
+.cf-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--c1);
+  background: var(--surface-hover);
+}
+
+.cf-btn.cf-wa {
+  background: rgba(37, 211, 102, 0.14);
+  border-color: rgba(37, 211, 102, 0.42);
+  color: #25d366;
+}
+
+.cf-btn.cf-gm {
+  background: color-mix(in srgb, var(--v1) 18%, transparent);
+  border-color: var(--border2);
+}
+
 /* ─── FOOTER ────────────────────────────────────────────────────────────────── */
 .footer { background: var(--bg); border-top: 1px solid var(--border); padding: 4.5rem 0 2rem; position: relative; z-index: 1; }
 .fg2 { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
