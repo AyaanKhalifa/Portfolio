@@ -2623,6 +2623,7 @@ body.cur-view #curOuter {
 
 .toast.on { transform: translateX(-50%) translateY(0); opacity: 1; }
 .toast.ok { border-color: rgba(16, 185, 129, 0.48); }
+.toast.in { border-color: color-mix(in srgb, var(--c1) 55%, transparent); }
 .toast.er { border-color: rgba(255, 45, 120, 0.48); }
 
 /* ─── RESPONSIVE ────────────────────────────────────────────────────────────── */

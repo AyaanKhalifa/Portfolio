@@ -54,11 +54,11 @@
   function showToast(msg, type = 'ok') {
     const t = $('toast');
     if (!t) return;
-    $('tIcon').textContent = type === 'ok' ? '✅' : '❌';
+    $('tIcon').textContent = type === 'ok' ? '✅' : type === 'in' ? '⚡' : '❌';
     $('tMsg').textContent = msg;
     t.className = `toast ${type} on`;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('on'), 3600);
+    toastTimer = setTimeout(() => t.classList.remove('on'), 3800);
   }
 
   async function copyText(text) {
@@ -835,8 +835,11 @@
         });
       } else {
         updateFallbackLinks();
-        if (fallbackBox) fallbackBox.hidden = false;
-        showToast('Mail relay offline — click WhatsApp or Gmail below to send instantly!', 'in');
+        if (fallbackBox) {
+          fallbackBox.hidden = false;
+          fallbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        showToast('Direct mail relay offline — choose WhatsApp or Gmail below!', 'in');
       }
 
       sub.disabled = false;
